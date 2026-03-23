@@ -1,0 +1,65 @@
+# ==================== 环境配置 ====================
+spring:
+  profiles:
+    active: dev  # 激活开发环境（生产改为 prod）
+# ==================== 应用基础配置 ====================
+  application:
+    name: cat-butler-server
+
+  # ==================== 数据源配置 ====================
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/cat_butler?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: cat_butler_user
+    password: CatButler@2026
+
+  # ==================== Redis 配置 ====================
+  redis:
+    host: localhost
+    port: 6379
+    password:
+    database: 0
+    timeout: 5000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+
+  # ==================== JPA 配置 ====================
+  jpa:
+    hibernate:
+      ddl-auto: none  # 不自动创建表（我们用 SQL 脚本）
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # ==================== 文件上传配置 ====================
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+# ==================== 服务器配置 ====================
+server:
+  port: 8066
+  servlet:
+    context-path: /
+
+# ==================== 日志配置 ====================
+logging:
+  level:
+    root: info
+    com.catbutler: debug
+    com.catbutler.mapper: debug
+    org.springframework.web: debug
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n'
+
+# ==================== JWT 配置 ====================
+jwt:
+  secret: cat-butler-secret-key-2026-must-be-long-enough-for-security
+  expiration: 86400000  # Token 过期时间：24 小时（毫秒）
+  header: Authorization
+  prefix: Bearer
